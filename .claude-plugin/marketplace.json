@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "globai",
+  "description": "Follow your Glob.AI (AI Pod Hub) projects: goals and their progress, deliverables awaiting your approval, the project decisions ledger, the inbox, and your organization's members, seats and spend. Bundles the Glob.AI connector and the guidance Claude needs to route a request to the right tool.",
+  "owner": {
+    "name": "Globant"
+  },
+  "plugins": [
+    {
+      "name": "globai",
+      "description": "Follow your Glob.AI (AI Pod Hub) projects: goals and their progress, deliverables awaiting your approval, the project decisions ledger, the inbox, and your organization's members, seats and spend. Bundles the Glob.AI connector and the guidance Claude needs to route a request to the right tool.",
+      "category": "integration",
+      "source": "./globai"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "globai": {
+      "type": "http",
+      "url": "https://mcp.aipods.glob.ai"
+    }
+  }
+}

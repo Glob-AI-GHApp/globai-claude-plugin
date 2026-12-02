@@ -1,0 +1,23 @@
+{
+  "name": "globai",
+  "displayName": "Glob.AI",
+  "version": "0.1.2",
+  "description": "Follow your Glob.AI (AI Pod Hub) projects: goals and their progress, deliverables awaiting your approval, the project decisions ledger, the inbox, and your organization's members, seats and spend. Bundles the Glob.AI connector and the guidance Claude needs to route a request to the right tool.",
+  "author": {
+    "name": "Globant",
+    "url": "https://glob.ai"
+  },
+  "homepage": "https://glob.ai",
+  "keywords": [
+    "globai",
+    "glob-ai",
+    "ai-pod-hub",
+    "mcp",
+    "agents",
+    "project-management"
+  ],
+  "license": "Apache-2.0",
+  "documentationUrl": "https://docs.glob.ai",
+  "privacyPolicyUrl": "https://glob.ai/en/legal",
+  "termsOfServiceUrl": "https://glob.ai/en/legal"
+}
