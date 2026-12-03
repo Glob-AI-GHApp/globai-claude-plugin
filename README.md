@@ -20,7 +20,7 @@ browser.
   then connect it as the [plugin's README](./globai/README.md#get-started)
   describes.
 - **From this repository, in Claude Code.** Run `claude plugin marketplace add`
-  with this repository's address, then `claude plugin install globai@globai`.
+  with this repository's address, then `claude plugin install globai@globant-globai`.
 
 ## Data and privacy
 
