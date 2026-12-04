@@ -12,7 +12,7 @@ invitations. The plugin's guidance has Claude confirm each of those with you fir
 | Tools | 53 |
 | Endpoint | `https://mcp.aipods.glob.ai` |
 | Sign-in | OAuth, in your browser |
-| Commands (Claude Code) | `/globant-globai:connect`, `/globant-globai:status`, `/globant-globai:decisions` |
+| Commands (Claude Code) | `/glob-ai-native-services:connect`, `/glob-ai-native-services:status`, `/glob-ai-native-services:decisions` |
 
 ## Get started
 
@@ -34,11 +34,11 @@ Then ask something like:
 
 Sign-in lasts 30 days. After that, connect again the same way. If you need help,
 ask Claude to help you connect to Glob.AI; in Claude Code you can also run
-`/globant-globai:connect`.
+`/glob-ai-native-services:connect`.
 
 ## Commands
 
-In Claude Code these are slash commands, namespaced as `/globant-globai:<command>`. In
+In Claude Code these are slash commands, namespaced as `/glob-ai-native-services:<command>`. In
 claude.ai and Cowork they load as skills: ask for what they do in your own words.
 
 | Command | What it does |

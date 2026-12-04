@@ -20,7 +20,7 @@ browser.
   then connect it as the [plugin's README](./globai/README.md#get-started)
   describes.
 - **From this repository, in Claude Code.** Run `claude plugin marketplace add`
-  with this repository's address, then `claude plugin install globant-globai@globant-globai`.
+  with this repository's address, then `claude plugin install glob-ai-native-services@globant-globai`.
 
 ## Data and privacy
 
@@ -32,7 +32,7 @@ section](./globai/README.md#data). How Glob.AI handles that data is in its
 
 ## Help
 
-- Sign-in trouble: run `/globant-globai:connect` in Claude Code.
+- Sign-in trouble: run `/glob-ai-native-services:connect` in Claude Code.
 - Product documentation: [docs.glob.ai](https://docs.glob.ai).
 
 ## Contributing
