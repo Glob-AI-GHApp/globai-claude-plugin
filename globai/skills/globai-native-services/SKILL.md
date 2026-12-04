@@ -1,13 +1,12 @@
 ---
 name: globai-native-services
-description: Work with Glob.AI (also called AI Pod Hub or Glob.AI Hubs) — the platform where AI Pods execute goals for a project. Use when the user asks about their projects and goals and how they are progressing; about deliverables awaiting their approval; about the project decisions ledger, the inbox, activity or recent events; about their organization's members, invitations, roles, seats, token usage or spend; or when they want to create or edit a goal, start approved work, or answer a decision. Routes a request to the right tool and says what each needs, what it costs and what it cannot undo.
+description: Work with AI Pods on Glob.AI — the platform where AI Pods execute goals for a project. Use when the user asks about their projects and goals and how they are progressing; about deliverables awaiting their approval; about the project decisions ledger, the inbox, activity or recent events; about their organization's members, invitations, roles, seats, token usage or spend; or when they want to create or edit a goal, start approved work, or answer a decision. Routes a request to the right tool and says what each needs, what it costs and what it cannot undo.
 ---
 
 
 # Glob.AI
 
-Glob.AI — the product is also called **AI Pod Hub** or **Glob.AI Hubs** — is where
-**AI Pods** carry out **goals** for a **project**. This skill routes a request to
+Glob.AI is where **AI Pods** carry out **goals** for a **project**. This skill routes a request to
 the right tool and tells you what that tool needs before you call it.
 
 The tools arrive over MCP as `globai`. If none are present, the connection is not
@@ -107,7 +106,7 @@ work that is billed to the project. A few, such as renaming a project, are
 flagged because every write the listed view serves is. Confirm with the user
 first, and name what will happen.
 
-4 tools have an effect that **cannot be undone**:
+4 tools **send email or start work**:
 
 - `create_goal` — Emails the project's architects once for each goal it creates.
 - `execute_goal` — Starts AI work whose usage is billed.
@@ -135,7 +134,7 @@ no reason, so do not invent one.
 
 | Outcome | What to do |
 | --- | --- |
-| `invalid_arguments` | Rejected before any upstream call. Fix and retry. |
+| `invalid_arguments` | Rejected by validation, here or by the service; nothing changed. Fix the arguments, or meet the state the tool's description asks for. |
 | `not_found` | Does not exist **or is not visible to this user**. Do not retry. |
 | `conflict` | Disagrees with current state. Re-read, then decide. |
 | `denied` | Refused for this principal, or the tool is off this profile. Do not retry. |
@@ -145,9 +144,11 @@ no reason, so do not invent one.
 A **403** with `insufficient_scope` is different: it is real, and it names the
 scope to request. See `globai-connection`.
 
-A write that returns `conflict` or `dependency_error` is **ambiguous, not
-failed**, unless the tool's own description says what that outcome means for it.
-Nothing is automatically replayed: re-read the item before calling again.
+A write that returns `dependency_error` is **ambiguous, not failed**: it may
+have landed. A `conflict` means this call changed nothing, but after an earlier
+attempt it may be that attempt which landed. Unless the tool's own description
+says what the outcome means for it, re-read the item before calling again.
+Nothing is automatically replayed.
 
 ## Arguments
 

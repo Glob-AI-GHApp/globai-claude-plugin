@@ -5,7 +5,7 @@ argument-hint: "[project name or id]"
 ---
 
 
-Review the Glob.AI (AI Pod Hub) project decisions ledger.
+Review the Glob.AI project decisions ledger.
 
 Scope: **$ARGUMENTS** — a project name or id. If empty, list the caller's
 projects with `list_projects` — it opens no panel — and ask which one.

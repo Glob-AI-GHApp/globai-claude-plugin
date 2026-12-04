@@ -5,7 +5,7 @@ argument-hint: "[project name or id; omit for everything]"
 ---
 
 
-Report the current state of work in Glob.AI (AI Pod Hub).
+Report the current state of work in Glob.AI.
 
 Scope: **$ARGUMENTS** — a project name, a project id, or empty for everything
 the caller can see.

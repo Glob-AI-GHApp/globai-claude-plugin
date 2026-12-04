@@ -4,7 +4,7 @@ description: Get signed in to Glob.AI — what the connector needs, the monthly 
 ---
 
 
-Help the user sign in to Glob.AI (AI Pod Hub), or work out why a sign-in stopped
+Help the user sign in to Glob.AI, or work out why a sign-in stopped
 working.
 
 **The user signs in themselves.** Never ask for a password, a one-time code or a
@@ -27,7 +27,7 @@ address.
   connects it. On a Team or Enterprise plan, an owner adds the connector for the
   organization first, and each member then connects with their own account.
 
-A browser window opens. The user signs in through Glob OS and approves the access
+A browser window opens. The user signs in through Glob.AI OS and approves the access
 requested.
 
 ## It worked before and has stopped

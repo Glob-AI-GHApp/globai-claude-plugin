@@ -1,7 +1,7 @@
 # Glob.AI plugin
 
 The official Glob.AI plugin for Claude, published by Globant. It connects Claude
-to your Glob.AI (AI Pod Hub) projects: what needs you, how goals are progressing,
+to your AI Pods projects on Glob.AI: what needs you, how goals are progressing,
 deliverables waiting on your approval, the project decisions ledger, the inbox,
 and your organization's members, seats and spend. You can also create and edit
 goals, start approved work, answer decisions and manage invitations, and the
@@ -12,9 +12,9 @@ sign-in, commands, skills and data handling in full.
 
 ## Install
 
-You need a Glob.AI account that belongs to an organization. There is no key to
-copy and nothing to configure: you sign in with your Glob.AI account in the
-browser.
+You need a Glob.AI account that belongs to an organization or a project. There
+is no key to copy and nothing to configure: you sign in with your Glob.AI
+account in the browser.
 
 - **From the plugin directory.** Add **Glob.AI** from Claude's plugin directory,
   then connect it as the [plugin's README](./globai/README.md#get-started)

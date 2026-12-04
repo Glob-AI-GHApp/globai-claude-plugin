@@ -173,7 +173,9 @@ truncated. Narrow it rather than retrying:
   tree in one call, `get_dashboard_overview` embeds goals in projects, and
   `get_goal_context` returns the goal and its project together.
 
-And when a write returns `conflict` or `dependency_error`, treat it as
-**ambiguous, not failed**, unless the tool's own description says what that
-outcome means for it. No tool carries an idempotency key, so nothing is replayed
-for you. Re-read the resource and decide from its actual state.
+And when a write returns `dependency_error`, treat it as **ambiguous, not
+failed**: it may have landed. A `conflict` means this call changed nothing, but
+after an earlier attempt it may be that attempt which landed. Unless the tool's
+own description says what the outcome means for it, re-read the resource and
+decide from its actual state. No tool carries an idempotency key, so nothing is
+replayed for you.

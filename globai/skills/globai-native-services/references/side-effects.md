@@ -27,9 +27,9 @@ Confirm with the user before any call in the first two sections.
 | `update_goal_content` | `aipods:execute` | yes |
 | `update_goal_status` | `aipods:execute` | yes |
 
-## Effects that cannot be undone
+## Email and started work
 
-4 tools do something no rollback reaches.
+4 tools also send email or start work, which their annotations do not show. Like every destructive effect, no later call takes these back.
 
 - **`create_goal`** — Emails the project's architects once for each goal it creates.
 - **`execute_goal`** — Starts AI work whose usage is billed.
@@ -43,11 +43,11 @@ Confirm with the user before any call in the first two sections.
 | Outcome | Means | Retry? |
 | --- | --- | --- |
 | `success` | — | — |
-| `invalid_arguments` | Rejected here, before any upstream call | Fix the arguments |
+| `invalid_arguments` | Rejected by validation, here or by the service; nothing changed | After fixing the arguments, or the state the tool's description asks for |
 | `not_found` | The resource does not exist **or is not visible to you** | No |
 | `conflict` | The transition disagrees with current state | Only after re-reading state |
 | `denied` | Refused for the calling principal, or the tool is off this profile | No |
 | `result_too_large` | Over 120 KiB | Narrow the request — fewer items, smaller page |
 | `dependency_error` | The service could not complete it | Once, then report |
 
-A write that returns `conflict` or `dependency_error` is **ambiguous, not failed**, unless the tool's own description says what that outcome means for it: no tool carries an idempotency key, so nothing is replayed automatically. Re-read the resource before calling again.
+A write that returns `dependency_error` is **ambiguous, not failed**: it may have landed. A `conflict` means this call changed nothing, but after an earlier attempt it may be that attempt which landed. Unless the tool's own description says what the outcome means for it, re-read the resource before calling again: no tool carries an idempotency key, so nothing is replayed automatically.

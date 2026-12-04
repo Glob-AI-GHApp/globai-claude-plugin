@@ -14,7 +14,7 @@ is given the address below performs the whole flow itself.
 2. The client reads that metadata to find the authorization server, then that
    server's metadata.
 3. The client opens a browser for an authorization-code flow with **PKCE `S256`**.
-4. The user signs in with **Glob OS**. The authorization server delegates identity
+4. The user signs in with **Glob.AI OS**. The authorization server delegates identity
    and never holds a password. They then consent to the scopes requested.
 5. The client receives an access token that lasts **15 minutes** and a rotating
    refresh token, and refreshes on its own.

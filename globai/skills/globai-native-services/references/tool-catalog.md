@@ -64,7 +64,7 @@ Tool descriptions are quoted **verbatim** from the server, so this page cannot d
 | [`update_goal_content`](#update_goal_content) | `aipods:execute` | **destructive** |
 | [`update_goal_status`](#update_goal_status) | `aipods:execute` | **destructive** |
 
-⚠ has an effect that cannot be undone — see each entry.
+⚠ sends email or starts work — see each entry.
 
 ## Tools
 
@@ -74,7 +74,7 @@ Tool descriptions are quoted **verbatim** from the server, so this page cannot d
 
 **Scope** `aipods:execute` · **Writes** destructive=true, idempotent=true, open-world=false · **Timeout** 210s
 
-> ⚠ **Cannot be undone:** Emails the project's architects once for each goal it creates.
+> ⚠ **Sends email or starts work:** Emails the project's architects once for each goal it creates.
 
 Create goals on a project from a requirements statement, written up by the platform's requirements agent.
 
@@ -112,7 +112,7 @@ This is the direct path from a written statement. Requirements can also be shape
 
 **Scope** `aipods:execute` · **Writes** destructive=true, idempotent=false, open-world=false
 
-> ⚠ **Cannot be undone:** Starts AI work whose usage is billed.
+> ⚠ **Sends email or starts work:** Starts AI work whose usage is billed.
 
 Start a goal's READY run, once its kickoff gate is approved.
 
@@ -471,7 +471,7 @@ The headline answer to "what have we used?" and "what is this costing us?". Use 
 
 **A ``provisioning_status`` of ``not_provisioned`` means the totals are unmeasured, not zero.** The organization has no usage reporting set up, so reporting "you have spent nothing" would be a confident wrong answer; say that usage is not being reported yet.
 
-The result carries a ``methodology`` string saying where the figures came from. An organization on Glob OS 2 reports from its usage ledger, and the invoice remains the billed figure, which this server does not expose.
+The result carries a ``methodology`` string saying where the figures came from. An organization on Glob.AI OS 2 reports from its usage ledger, and the invoice remains the billed figure, which this server does not expose.
 
 **Owners, admins and billing members only.** Anyone else is refused with ``denied``, and a retry gets the same answer.
 
@@ -698,7 +698,7 @@ Get per-day token usage for one project, as UTC calendar buckets.
 
 **Scope** `aipods:organization:write` · **Writes** destructive=true, idempotent=false, open-world=true
 
-> ⚠ **Cannot be undone:** Sends an email to the address given.
+> ⚠ **Sends email or starts work:** Sends an email to the address given.
 
 Invite somebody to join an organization by email, in the roles they will hold once they accept.
 
@@ -1188,7 +1188,7 @@ Remove somebody from an organization, ending their membership and every role it 
 
 One-way: restoring the person means a fresh invitation and a new membership, not the one they had. When the intent is temporary — "revoke their access" usually is — ``set_organization_member_status`` with ``SUSPENDED`` is the reversible option. Check the cost first with ``list_member_project_access``: that access ends with the membership, except a platform architect's project roles.
 
-Administrators only. Removing somebody twice is refused, not ignored — the second call reports the member does not exist, which does not mean the first failed. Removing the organization's only owner is refused as a conflict, and so is removing a member who holds ``ADMIN`` where Glob OS manages the organization's admins, until an OS admin takes the role back. A membership that follows the person's own Glob OS organization is refused too; it is changed in Glob OS. Not the tool for leaving an organization yourself; nothing in this catalog does that.
+Administrators only. Removing somebody twice is refused, not ignored — the second call reports the member does not exist, which does not mean the first failed. Removing the organization's only owner is refused as a conflict, and so is removing a member who holds ``ADMIN`` where Glob.AI OS manages the organization's admins, until an OS admin takes the role back. A membership that follows the person's own Glob.AI OS organization is refused too; it is changed in Glob.AI OS. Not the tool for leaving an organization yourself; nothing in this catalog does that.
 
 **Arguments**
 
@@ -1228,7 +1228,7 @@ Rename a project. The name is cleaned the way the web app cleans it (accents tra
 
 **Scope** `aipods:organization:write` · **Writes** destructive=true, idempotent=false, open-world=true
 
-> ⚠ **Cannot be undone:** Sends another email to the original address, with a new link: the links in earlier emails stop working.
+> ⚠ **Sends email or starts work:** Sends another email to the original address, with a new link: the links in earlier emails stop working.
 
 Send an outstanding invitation again, to the address it was originally issued to.
 
@@ -1238,7 +1238,7 @@ Reach for it when an invitation was missed or has aged, not when it was wrong.
 
 As with a first invitation, a blocklisted address gets a success response and no email.
 
-Administrators only; an ordinary member is refused. ``list_organization_invites`` supplies the ``invite_id``. An invitation that has already been accepted, declined or revoked is refused rather than resent, and so is any invitation while the organization has no active subscription. Where Glob OS manages the organization's admins, an invitation that carries ``ADMIN`` is refused as an argument error; revoke it and invite again without ``ADMIN``.
+Administrators only; an ordinary member is refused. ``list_organization_invites`` supplies the ``invite_id``. An invitation that has already been accepted, declined or revoked is refused rather than resent, and so is any invitation while the organization has no active subscription. Where Glob.AI OS manages the organization's admins, an invitation that carries ``ADMIN`` is refused as an argument error; revoke it and invite again without ``ADMIN``.
 
 **Arguments**
 
@@ -1324,7 +1324,7 @@ Replace a member's complete set of organization roles with the roles given.
 
 Administrators only, and changing an owner's roles additionally requires an owner caller. The refusal is a bare denial that does not say which rule fired. Taking ``OWNER`` from the organization's only owner is refused as a conflict.
 
-Where Glob OS manages the organization's admins, an ``ADMIN`` the member already holds is kept, because it is granted and taken back only there.
+Where Glob.AI OS manages the organization's admins, an ``ADMIN`` the member already holds is kept, because it is granted and taken back only there.
 
 **Arguments**
 
@@ -1352,7 +1352,7 @@ Suspending keeps the membership and its roles but stops the person reaching anyt
 
 The member is not notified either way — they simply find they cannot get in — so if somebody should know, that has to happen elsewhere.
 
-Administrators only; an ordinary member is refused. Suspending the organization's only owner is refused, and so is suspending a member who holds ``ADMIN`` where Glob OS manages the organization's admins, until an OS admin takes the role back. Restoring a member is refused while the organization has no active subscription. A membership that follows the person's own Glob OS organization cannot be changed here in either direction; it is changed in Glob OS.
+Administrators only; an ordinary member is refused. Suspending the organization's only owner is refused, and so is suspending a member who holds ``ADMIN`` where Glob.AI OS manages the organization's admins, until an OS admin takes the role back. Restoring a member is refused while the organization has no active subscription. A membership that follows the person's own Glob.AI OS organization cannot be changed here in either direction; it is changed in Glob.AI OS.
 
 **Arguments**
 

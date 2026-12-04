@@ -1,6 +1,6 @@
 # Glob.AI
 
-Follow your Glob.AI (AI Pod Hub) projects from Claude: what needs you, how goals
+Follow your AI Pods projects on Glob.AI from Claude: what needs you, how goals
 are progressing, deliverables waiting on your approval, the project decisions
 ledger, the inbox, and your organization's members, seats and spend. You can also
 create and edit goals, start approved work, answer decisions and manage
@@ -34,7 +34,8 @@ Then ask something like:
 
 Sign-in lasts 30 days. After that, connect again the same way. If you need help,
 ask Claude to help you connect to Glob.AI; in Claude Code you can also run
-`/glob-ai-native-services:connect`.
+`/glob-ai-native-services:connect`. If something still does not work, contact the Glob.AI team as
+described in [Support and contact](https://docs.glob.ai/docs/glob-ai/help/support-and-contact).
 
 ## Commands
 
@@ -63,8 +64,8 @@ sends goes to these places, once you have connected:
 
 | Where | What |
 | --- | --- |
-| `https://mcp.aipods.glob.ai` | The Glob.AI server. Every tool call goes here, with its arguments and your access token. It passes the call on to the Glob.AI API at `aipods-api.glob.ai`, under a credential scoped to you. |
-| `https://aipods-api.glob.ai` and Glob OS | Sign-in. Your browser opens the first, which hands identity to Glob OS, where you enter your credentials. Claude receives a 15-minute access token and a refresh token, never your password. |
+| `https://mcp.aipods.glob.ai` | The Glob.AI server. Every tool call goes here, with its arguments and the access token Claude got when you signed in in your browser. It passes the call on to the Glob.AI API at `aipods-api.glob.ai`, under a credential scoped to you. |
+| `https://aipods-api.glob.ai` and Glob.AI OS | Sign-in. Your browser opens the first, which hands identity to Glob.AI OS, where you enter your credentials. Claude receives a 15-minute access token and a refresh token, never your password. |
 
 What the tools send is what you and Claude put in their arguments:
 

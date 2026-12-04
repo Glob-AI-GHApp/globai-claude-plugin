@@ -1,6 +1,6 @@
 ---
 name: globai-connection
-description: Sign in to Glob.AI (AI Pod Hub), or work out why the connection stopped working. Use when Glob.AI tools are missing or failing, when sign-in is needed or has expired, when a call returns 401, 403 asking for more access, 429 or a denied outcome, or when the user asks how to set up or reconnect Glob.AI.
+description: Sign in to Glob.AI, or work out why the connection stopped working. Use when Glob.AI tools are missing or failing, when sign-in is needed or has expired, when a call returns 401, 403 asking for more access, 429 or a denied outcome, or when the user asks how to set up or reconnect Glob.AI.
 ---
 
 
@@ -22,7 +22,7 @@ A Glob.AI account, and one sign-in by the user:
 - **claude.ai and Cowork:** the plugin's **Connectors** tab. On a Team or Enterprise
   plan, an owner adds the connector for the organization first.
 
-A browser window opens, the user signs in through Glob OS, and they approve the
+A browser window opens, the user signs in through Glob.AI OS, and they approve the
 access requested. The host then refreshes its 15-minute access token on its own.
 
 If `globai` tools are listed, the connection works, and a single failure is an
